@@ -1,0 +1,38 @@
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.75rem 1fr;
+  gap: 1rem;
+}
+
+.step:not(:last-child) { padding-bottom: 2.5rem; }
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 3.5rem auto 0.75rem 1.45rem;
+  width: 1px;
+  background: linear-gradient(var(--color-accent), #b9ff3633);
+}
+
+@media (min-width: 48rem) {
+  .step { display: block; }
+  .step:not(:last-child) { padding-bottom: 0; }
+  .step:not(:last-child)::after {
+    inset: clamp(1.75rem, 2.5vw, 2.25rem) 1.5rem auto clamp(5.5rem, 8vw, 7rem);
+    width: auto;
+    height: 1px;
+    background: linear-gradient(to right, var(--color-accent), #b9ff3633);
+  }
+  .step:nth-child(2) { animation-delay: 100ms; }
+  .step:nth-child(3) { animation-delay: 200ms; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: reveal 550ms ease-out backwards; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

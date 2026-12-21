@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #b9ff36;
+  --color-ink: #09090b;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-display: "Space Grotesk Variable", sans-serif;
+}
+
+body {
+  background: var(--color-ink);
+  color: #fafafa;
+}
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.brand {
+  width: clamp(132px, 17vw, 190px);
+  aspect-ratio: 6;
+  background: url(/logo.png) 50% 52.5% / 112% auto no-repeat;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
